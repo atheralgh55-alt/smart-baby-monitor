@@ -1,0 +1,22 @@
+Labeled clips evaluated: 25
+Correct: 21
+Incorrect: 4
+Exact accuracy: 84.0%
+Accuracy with silence grouped into other sounds: 84.0%
+Per-class accuracy:
+BABY CRYING: 3/4 (75.0%)
+BABY COUGHING: 8/9 (88.9%)
+BABY LAUGHING: 4/6 (66.7%)
+OTHER SOUND: 5/5 (100.0%)
+SILENCE: 1/1 (100.0%)
+
+Confusion matrix (rows are the actual category, columns are the prediction):
+Actual          BABY CRYING   BABY COUGHIN  BABY LAUGHIN  OTHER SOUND   SILENCE       
+BABY CRYING     3             0             1             0             0             
+BABY COUGHING   0             8             0             1             0             
+BABY LAUGHING   0             1             4             1             0             
+OTHER SOUND     0             0             0             5             0             
+SILENCE         0             0             0             0             1             
+
+Report: test_results/audio_test_report.csv
+Matrix: test_results/confusion_matrix.csv

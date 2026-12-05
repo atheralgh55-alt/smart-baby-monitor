@@ -1,0 +1,26 @@
+Audio filename,Actual category,Predicted category,Confidence,Result,Top model class,Baby specific,Notes
+1-187207-A-20.wav,BABY CRYING,BABY LAUGHING,0.2617,Incorrect,Laughter,True,
+1-22694-A-20.wav,BABY CRYING,BABY CRYING,0.9883,Correct,"Baby cry, infant cry",True,
+1-60997-A-20.wav,BABY CRYING,BABY CRYING,0.9844,Correct,"Baby cry, infant cry",True,
+2-50665-A-20.wav,BABY CRYING,BABY CRYING,0.7383,Correct,"Crying, sobbing",True,
+1-19111-A-24.wav,BABY COUGHING,BABY COUGHING,0.7383,Correct,Cough,False,"YAMNet detected a cough, but its Cough class is not baby-specific. A general cough score does not prove the sound came from a baby."
+1-30830-A-24.wav,BABY COUGHING,OTHER SOUND,0.1992,Incorrect,Silence,,
+1-52266-A-24.wav,BABY COUGHING,BABY COUGHING,0.6680,Correct,Cough,False,"YAMNet detected a cough, but its Cough class is not baby-specific. A general cough score does not prove the sound came from a baby."
+1-52323-A-24.wav,BABY COUGHING,BABY COUGHING,0.9805,Correct,Cough,False,"YAMNet detected a cough, but its Cough class is not baby-specific. A general cough score does not prove the sound came from a baby."
+1-53663-A-24.wav,BABY COUGHING,BABY COUGHING,0.9961,Correct,Cough,False,"YAMNet detected a cough, but its Cough class is not baby-specific. A general cough score does not prove the sound came from a baby."
+1-58792-A-24.wav,BABY COUGHING,BABY COUGHING,0.3320,Correct,Cough,False,"YAMNet detected a cough, but its Cough class is not baby-specific. A general cough score does not prove the sound came from a baby."
+1-63679-A-24.wav,BABY COUGHING,BABY COUGHING,0.9844,Correct,Cough,False,"YAMNet detected a cough, but its Cough class is not baby-specific. A general cough score does not prove the sound came from a baby."
+2-108017-A-24.wav,BABY COUGHING,BABY COUGHING,0.9844,Correct,Cough,False,"YAMNet detected a cough, but its Cough class is not baby-specific. A general cough score does not prove the sound came from a baby."
+2-123896-A-24.wav,BABY COUGHING,BABY COUGHING,0.9961,Correct,Cough,False,"YAMNet detected a cough, but its Cough class is not baby-specific. A general cough score does not prove the sound came from a baby."
+1-1791-A-26.wav,BABY LAUGHING,OTHER SOUND,0.4141,Incorrect,Silence,,
+1-30039-A-26.wav,BABY LAUGHING,BABY LAUGHING,0.2617,Correct,"Chuckle, chortle",False,"The strongest match was general laughter, not the baby-laughter class. The sound may not have come from a baby."
+1-33658-A-26.wav,BABY LAUGHING,BABY COUGHING,0.5859,Incorrect,Cough,False,"YAMNet detected a cough, but its Cough class is not baby-specific. A general cough score does not prove the sound came from a baby."
+1-36164-A-26.wav,BABY LAUGHING,BABY LAUGHING,0.2617,Correct,Laughter,False,"The strongest match was general laughter, not the baby-laughter class. The sound may not have come from a baby."
+2-62226-A-26.wav,BABY LAUGHING,BABY LAUGHING,0.5859,Correct,Laughter,False,"The strongest match was general laughter, not the baby-laughter class. The sound may not have come from a baby."
+2-79769-A-26.wav,BABY LAUGHING,BABY LAUGHING,0.5859,Correct,Laughter,True,
+1-100210-A-36.wav,OTHER SOUND,OTHER SOUND,0.8008,Correct,Jet engine,,
+1-101336-A-30.wav,OTHER SOUND,OTHER SOUND,0.9414,Correct,Knock,,
+1-155858-A-25.wav,OTHER SOUND,OTHER SOUND,0.8906,Correct,Fireworks,,
+1-17367-A-10.wav,OTHER SOUND,OTHER SOUND,0.9844,Correct,Water,,
+silence_synthetic.wav,SILENCE,SILENCE,0.9900,Correct,Silence,,
+speech_ljspeech_0002.wav,OTHER SOUND,OTHER SOUND,0.9883,Correct,Speech,,
