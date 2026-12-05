@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Baby Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Live camera stream layered over the placeholder:
+           the placeholder stays visible until frames arrive */
+        .camera-viewport {
+            position: relative;
+            overflow: hidden;
+        }
+        .live-camera-feed {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+<main class="container">
+
+    <header class="top-section">
+        <div class="brand-area">
+            <div class="brand-logo" aria-hidden="true">
+                <!-- Camera & Baby Monitor SVG Icon -->
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                    <circle cx="12" cy="13" r="3.5"/>
+                </svg>
+            </div>
+            <div>
+                <p class="small-title">SMART BABY MONITORING SYSTEM</p>
+                <h1>Nursery Live Monitor</h1>
+                <p class="subtitle">Real-time audio, lighting, and child presence tracking.</p>
+            </div>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot" id="connection-dot"></span>
+            <span id="connection-text">Connecting...</span>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <button class="nav-button active" data-page="monitoring">Monitoring</button>
+        <button class="nav-button" data-page="alerts" id="alerts-nav-button">
+            <span>Recent Alerts</span>
+            <span class="alert-count-badge" id="alerts-count-badge" hidden aria-live="polite">0</span>
+        </button>
+        <button class="nav-button" data-page="settings">Settings</button>
+    </nav>
+
+    <!-- Monitoring page -->
+    <section class="page-section active" id="monitoring-page">
+
+        <section class="attention-card" id="attention-card">
+            <div>
+                <p class="section-label">CURRENT ATTENTION STATUS</p>
+                <h2 id="attention-title">No Attention Needed</h2>
+                <p id="attention-message">All monitored conditions are currently normal.</p>
+                <div class="active-alerts-banner" id="active-alerts-banner" hidden></div>
+            </div>
+
+            <div class="attention-icon" id="attention-icon">✓</div>
+        </section>
+
+        <!-- Camera Preview + Monitoring States Layout -->
+        <div class="dashboard-layout">
+
+            <!-- Camera Feed Card -->
+            <section class="camera-card">
+                <div class="camera-header">
+                    <div class="live-tag">
+                        <span class="live-pulse"></span>
+                        <span>CAMERA 01 • NURSERY</span>
+                    </div>
+                    <span class="camera-mode">AI Vision & Audio Active</span>
+                </div>
+
+                <div class="camera-viewport">
+                    <!-- Shown until the first camera frame arrives, or if the camera is unavailable -->
+                    <div class="camera-placeholder">
+                        <div class="camera-lens-ring">
+                            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 7l-7 5 7 5V7z"/>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                            </svg>
+                        </div>
+                        <p class="camera-title">Nursery Camera Stream</p>
+                        <p class="camera-subtext">Monitoring lighting brightness & child presence</p>
+                    </div>
+
+                    <!-- Live stream from Jawaher's camera code (/video_feed) -->
+                    <img class="live-camera-feed"
+                         src="{{ url_for('video_feed') }}"
+                         alt=""
+                         aria-label="Live nursery camera feed">
+
+                    <div class="camera-overlay-corners"></div>
+                </div>
+            </section>
+
+            <!-- Three Detection Cards -->
+            <section class="monitoring-section">
+                <div class="section-heading">
+                    <h2>Detection States</h2>
+                    <p>Live outputs from OpenCV, Audio Model, and YOLO</p>
+                </div>
+
+                <div class="state-grid">
+
+                    <div class="state-card">
+                        <div class="state-header">
+                            <span class="state-icon-box lighting-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="4"/>
+                                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                                </svg>
+                            </span>
+                            <span class="state-name">Lighting</span>
+                        </div>
+                        <h3 id="darkness-status">Normal</h3>
+                        <p id="darkness-description">Sufficient lighting detected.</p>
+                        <div class="state-indicator normal" id="darkness-indicator"></div>
+                    </div>
+
+                    <div class="state-card">
+                        <div class="state-header">
+                            <span class="state-icon-box sound-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                    <line x1="12" y1="19" x2="12" y2="23"/>
+                                </svg>
+                            </span>
+                            <span class="state-name">Sound</span>
+                        </div>
+                        <h3 id="crying-status">No Crying Detected</h3>
+                        <p id="crying-description">No crying sound has been identified.</p>
+                        <div class="state-indicator normal" id="crying-indicator"></div>
+                    </div>
+
+                    <div class="state-card">
+                        <div class="state-header">
+                            <span class="state-icon-box presence-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                            </span>
+                            <span class="state-name">Child Presence</span>
+                        </div>
+                        <h3 id="presence-status">Detected</h3>
+                        <p id="presence-description">The child is currently visible.</p>
+                        <div class="state-indicator normal" id="presence-indicator"></div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <div class="control-row">
+            <span id="last-updated">Waiting for first update...</span>
+            <button class="action-button" id="refresh-button">Refresh Now</button>
+        </div>
+    </section>
+
+    <!-- Alerts page -->
+    <section class="page-section" id="alerts-page">
+        <div class="section-heading">
+            <h2>Recent Alerts</h2>
+            <p>Latest changes detected by the monitoring system</p>
+        </div>
+
+        <div class="alert-list" id="alert-list">
+            <p class="empty-message">No new alerts yet.</p>
+        </div>
+
+        <button class="action-button secondary-button" id="clear-alerts">
+            Clear Alert History
+        </button>
+    </section>
+
+    <!-- Settings page -->
+    <section class="page-section" id="settings-page">
+        <div class="section-heading">
+            <h2>Settings</h2>
+            <p>Manage monitoring preferences and caregiver email alerts</p>
+        </div>
+
+        <div class="settings-card email-settings-box">
+            <div class="email-settings-top">
+                <div>
+                    <strong>Caregiver Email Notifications</strong>
+                    <p>Send an immediate email alert when crying, darkness, or child absence occurs.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="email-alerts-enabled">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="email-input-row">
+                <input
+                    type="email"
+                    id="parent-email-input"
+                    class="text-input"
+                    placeholder="Enter parent's email (e.g. parent@gmail.com)"
+                >
+                <button class="action-button" id="save-email-btn">Save Email</button>
+                <button class="action-button outline-button" id="test-email-btn">Send Test Email</button>
+            </div>
+
+            <p class="email-feedback" id="email-feedback"></p>
+        </div>
+
+        <div class="settings-card">
+            <div>
+                <strong>Automatic Page Updates</strong>
+                <p>Automatically retrieve the latest status from Flask.</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="auto-refresh" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="settings-card">
+            <div>
+                <strong>Update Interval</strong>
+                <p>The page checks for new system status every second.</p>
+            </div>
+            <span class="setting-value">1 second</span>
+        </div>
+
+        <p class="settings-note">
+            These settings affect web monitoring and email alert delivery.
+        </p>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>
